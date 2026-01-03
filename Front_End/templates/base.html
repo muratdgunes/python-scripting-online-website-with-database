@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="static/mystyle.css">
+</head>
+<body>
+{% if show_navbar is not defined or show_navbar %}
+<div class="topnav">
+    {% if not "username" in session %}  <!-- if not logged in (guest user) -->
+    <p> <a href = "/index">Home Page</a>  <a href = "/events">Advertised Events</a> <a href = "/login">Login</a>  <a href="/register">Register</a></p>
+    {% elif session["isAdmin"] == 0 %}  <!-- if user is logged in and not admin -->
+    <p> <a href = "/index">Home Page</a>  <a href = "/events">Advertised Events</a>  <a href = "/profile">My Profile</a>  <a href = "/logout">Logout</a> </p>
+    {% else %}  <!-- if user is logged in and is admin -->
+    <p> <a href = "/index">Home Page</a>  <a href = "/managesocieties">Manage Societies</a>  <a href = "/profile">My Profile</a>  <a href = "/logout">Logout</a> </p>
+    {% endif %}
+</div>
+{% endif %}
+<section>
+    <header>
+        {% block header %}{% endblock %}
+    </header>
+        {% block content %}{% endblock %}
+</section>
+
+</body>
+</html>
